@@ -1,0 +1,14 @@
+# Env files (secrets)
+*.env
+
+# PocketBase data (if created later)
+pb_data/
+pb_data_*/
+data/
+
+# Logs
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
