@@ -1,0 +1,54 @@
+services:
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - pb_net
+
+  pocketbase_gulag_1:
+    build:
+      context: ./template
+      args:
+        PB_VERSION: ${PB_VERSION:-0.35.1}
+    env_file:
+      - ./gulag-1.env
+    volumes:
+      - type: bind
+        source: ./hooks/gulag-1
+        target: /pb/pb_hooks
+        bind:
+          create_host_path: true
+      - pb_gulag_1_data:/pb/pb_data
+    networks:
+      - pb_net
+
+networks:
+  pb_net:
+
+volumes:
+  pb_gulag_1_data:
+  caddy_data:
+  caddy_config:
+  pocketbase_gulag-2:
+    build:
+      context: ./template
+      args:
+        PB_VERSION: ${PB_VERSION:-0.35.1}
+    env_file:
+      - ./gulag-2.env
+    volumes:
+      - type: bind
+        source: ./hooks/gulag-2
+        target: /pb/pb_hooks
+        bind:
+          create_host_path: true
+      - pb_gulag-2_data:/pb/pb_data
+    networks:
+      - pb_net
+  pb_gulag-2_data:

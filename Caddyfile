@@ -1,0 +1,9 @@
+gulag-1.adelbeit.com {
+   reverse_proxy pocketbase_gulag_1:8090
+   tls internal
+}
+gulag-2.adelbeit.com {
+  reverse_proxy pocketbase_gulag-2:8090
+  # Local dev only: enable internal TLS
+  # tls internal
+}

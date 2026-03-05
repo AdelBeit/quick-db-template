@@ -1,0 +1,15 @@
+services:
+  pocketbase:
+    build:
+      context: .
+      args:
+        PB_VERSION: ${PB_VERSION:-0.35.1}
+    ports:
+      - "8090:8090"
+    volumes:
+      - pb_data:/pb/pb_data
+    env_file:
+      - .env
+
+volumes:
+  pb_data:
